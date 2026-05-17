@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUBG UC SHOP</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #f8fafc;
+        }
+        .spinner {
+            border: 4px solid rgba(245, 158, 11, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid #f59e0b;
+            width: 50px;
+            height: 50px;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="border-b border-slate-900 bg-slate-950 px-6 py-4 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <span class="text-2xl font-black tracking-wider text-amber-500 font-mono italic animate-pulse">PUBG UC SHOP</span>
+            <div class="text-sm text-slate-400 bg-slate-900 px-3 py-1 rounded-full">
+                Region: <span class="text-amber-400 font-bold">Pakistan (PKR)</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        
+        <!-- Header -->
+        <div id="mainHeader" class="mb-8 p-6 rounded-2xl bg-slate-900 border border-amber-500/20 shadow-2xl">
+            <h1 class="text-3xl font-extrabold text-white mb-2">Buy UC Instantly</h1>
+            <p class="text-slate-400 text-sm">Cheap, safe, and fast UC for your account.</p>
+        </div>
+
+        <!-- MAIN FORM -->
+        <form id="topupForm" onsubmit="startTransaction(event)" class="space-y-6">
+            
+            <!-- STEP 1: Player ID -->
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+                <div class="flex items-center space-x-3 mb-4">
+                    <span class="flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-slate-950 font-black">1</span>
+                    <h2 class="text-md font-bold text-slate-200 uppercase">Enter Player ID</h2>
+                </div>
+                <input type="text" id="playerId" required placeholder="Example: 51920415" 
+                       class="w-full md:w-80 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 font-mono">
+            </div>
+
+            <!-- STEP 2: Select UC -->
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+                <div class="flex items-center space-x-3 mb-4">
+                    <span class="flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-slate-950 font-black">2</span>
+                    <h2 class="text-md font-bold text-slate-200 uppercase">Select UC Amount</h2>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- 10,000 UC -->
+                    <label class="relative block cursor-pointer">
+                        <input type="radio" name="uc_package" value="10000" data-price="2,000" class="sr-only peer" checked onclick="playClick(); updateSummary()">
+                        <div class="p-5 bg-slate-950 border-2 border-slate-850 rounded-xl peer-checked:border-amber-500 peer-checked:bg-amber-500/[0.03] text-center transition-all">
+                            <div class="text-3xl font-black text-slate-100">10,000</div>
+                            <div class="text-xs text-amber-500 font-bold uppercase mb-4">UC</div>
+                            <div class="text-xs font-bold bg-slate-900 px-3 py-1 rounded-lg inline-block text-slate-300">PKR 2,000</div>
+                        </div>
+                    </label>
+
+                    <!-- 12,000 UC -->
+                    <label class="relative block cursor-pointer">
+                        <input type="radio" name="uc_package" value="12000" data-price="2,400" class="sr-only peer" onclick="playClick(); updateSummary()">
+                        <div class="p-5 bg-slate-950 border-2 border-slate-850 rounded-xl peer-checked:border-amber-500 peer-checked:bg-amber-500/[0.03] text-center transition-all">
+                            <div class="text-3xl font-black text-slate-100">12,000</div>
+                            <div class="text-xs text-amber-500 font-bold uppercase mb-4">UC</div>
+                            <div class="text-xs font-bold bg-slate-900 px-3 py-1 rounded-lg inline-block text-slate-300">PKR 2,400</div>
+                        </div>
+                    </label>
+
+                    <!-- 15,000 UC -->
+                    <label class="relative block cursor-pointer">
+                        <input type="radio" name="uc_package" value="15000" data-price="3,000" class="sr-only peer" onclick="playClick(); updateSummary()">
+                        <div class="p-5 bg-slate-950 border-2 border-slate-850 rounded-xl peer-checked:border-amber-500 peer-checked:bg-amber-500/[0.03] text-center transition-all">
+                            <div class="text-3xl font-black text-slate-100">15,000</div>
+                            <div class="text-xs text-amber-500 font-bold uppercase mb-4">UC</div>
+                            <div class="text-xs font-bold bg-slate-900 px-3 py-1 rounded-lg inline-block text-slate-300">PKR 3,000</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- STEP 3: Payment Method -->
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+                <div class="flex items-center space-x-3 mb-4">
+                    <span class="flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-slate-950 font-black">3</span>
+                    <h2 class="text-md font-bold text-slate-200 uppercase">Payment Method</h2>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="p-4 bg-slate-950 border-2 border-amber-500 bg-amber-500/[0.02] rounded-xl flex items-center space-x-3">
+                        <div class="w-3.5 h-3.5 rounded-full border-4 border-amber-500 bg-slate-950"></div>
+                        <span class="font-bold text-slate-200 text-sm">Credit card / Debit card</span>
+                    </div>
+
+                    <!-- Card Details Form -->
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-850 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="4111 1111 1111 1111" required
+                                   class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-sm text-white tracking-widest focus:outline-none focus:border-amber-500">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Expiry Date</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required
+                                       class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-sm text-white text-center focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-1">CVC / CVV</label>
+                                <input type="password" id="cardCvc" placeholder="•••" maxlength="4" required
+                                       class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-sm text-white text-center focus:outline-none focus:border-amber-500">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-2 pt-2">
+                            <input type="checkbox" id="saveCardCheckbox" class="accent-amber-500 h-4 w-4 rounded" checked>
+                            <label for="saveCardCheckbox" class="text-xs text-slate-400 cursor-pointer">
+                                Save card for next time
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4: Pay Footer -->
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-center md:text-left">
+                    <p class="text-xs text-slate-500 uppercase">Selected Package</p>
+                    <p class="text-xl font-black text-white"><span id="summary-uc">10,000</span> UC</p>
+                </div>
+                <div class="w-full md:w-auto text-center md:text-right">
+                    <p class="text-xs text-slate-500 uppercase">Total Price</p>
+                    <p class="text-3xl font-black text-amber-500" id="summary-price">PKR 2,000</p>
+                </div>
+                <button type="submit" class="w-full md:w-auto bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black px-10 py-4 rounded-xl shadow-lg transition duration-150 active:scale-98 text-sm uppercase tracking-wider cursor-pointer">
+                    PROCEED TO PAY
+                </button>
+            </div>
+        </form>
+
+        <!-- LOADING OVERLAY -->
+        <div id="processingState" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-12 text-center max-w-xl mx-auto shadow-2xl my-12">
+            <div class="flex justify-center mb-6">
+                <div class="spinner"></div>
+            </div>
+            <h2 class="text-2xl font-black text-white mb-2 uppercase">Transaction Happening</h2>
+            <p class="text-slate-400 text-sm mb-6">Please wait while we check your payment. Do not refresh or go back.</p>
+            
+            <div class="bg-slate-950 px-4 py-2 rounded-xl border border-slate-850 inline-block">
+                <p class="text-xs text-amber-500 font-mono font-bold uppercase">
+                    Status: <span id="tickerMessage">Checking card details...</span> (<span id="countdownTimer">10</span>s)
+                </p>
+            </div>
+        </div>
+
+        <!-- SUCCESS SCREEN -->
+        <div id="successState" class="hidden bg-slate-900 border border-amber-500/30 rounded-2xl p-8 max-w-xl mx-auto shadow-2xl my-12 text-center">
+            <div class="w-16 h-16 bg-amber-500/10 border-2 border-amber-500 text-amber-400 rounded-full flex items-center justify-center mx-auto mb-5 text-2xl">
+                ✓
+            </div>
+            <h2 class="text-2xl font-black text-white mb-4 uppercase">PAYMENT SUCCESSFUL</h2>
+            
+            <div class="bg-slate-950 border border-slate-850 p-5 rounded-xl text-left text-sm text-slate-300 space-y-3 mb-6">
+                <p class="text-emerald-400 font-bold">✨ UC Added Successfully!</p>
+                <p>Sent <span id="receipt-uc" class="text-white font-bold">10,000</span> UC to Player ID: <span id="receipt-id" class="text-amber-400 font-bold font-mono">482910485</span>.</p>
+                <div class="border-t border-slate-850 pt-3 text-xs text-amber-500 font-bold uppercase leading-normal">
+                    ⚠️ PLEASE RESTART YOUR GAME AND BALANCE FETCHED.
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 font-mono text-xs text-left bg-slate-950 p-4 rounded-xl border border-slate-850 mb-6 text-slate-500">
+                <div>Order ID:</div><div class="text-right text-slate-300" id="receipt-txid">TXN-XXXXXX</div>
+                <div>Price Paid:</div><div class="text-right text-slate-300" id="receipt-cost">PKR 2,000</div>
+            </div>
+
+            <button onclick="resetStore()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl transition text-xs uppercase tracking-widest cursor-pointer">
+                Buy More UC
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        let audioCtx = null;
+        let loopOsc = null;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        function playClick() {
+            initAudio(); if (!audioCtx) return;
+            let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain();
+            osc.type = 'sine'; osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.06);
+        }
+
+        function startLoop() {
+            initAudio(); if (!audioCtx) return;
+            loopOsc = audioCtx.createOscillator(); let loopGain = audioCtx.createGain();
+            loopOsc.type = 'triangle'; loopOsc.frequency.setValueAtTime(70, audioCtx.currentTime);
+            let now = audioCtx.currentTime;
+            for (let i = 0; i < 11; i++) {
+                loopGain.gain.setValueAtTime(0.1, now + i);
+                loopGain.gain.exponentialRampToValueAtTime(0.01, now + i + 0.2);
+                loopGain.gain.setValueAtTime(0.0, now + i + 0.4);
+            }
+            loopOsc.connect(loopGain); loopGain.connect(audioCtx.destination);
+            loopOsc.start();
+        }
+
+        function stopLoop() {
+            if (loopOsc) { try { loopOsc.stop(); } catch(e){} loopOsc = null; }
+        }
+
+        function playSuccessSound() {
+            initAudio(); if (!audioCtx) return;
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            let now = audioCtx.currentTime;
+            notes.forEach((freq, idx) => {
+                let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain();
+                osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + (idx * 0.08));
+                gain.gain.setValueAtTime(0.1, now + (idx * 0.08));
+                gain.gain.exponentialRampToValueAtTime(0.001, now + (idx * 0.08) + 0.3);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now + (idx * 0.08)); osc.stop(now + (idx * 0.08) + 0.4);
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            loadCard();
+        });
+
+        function updateSummary() {
+            const pkg = document.querySelector('input[name="uc_package"]:checked');
+            if (pkg) {
+                document.getElementById('summary-uc').innerText = parseInt(pkg.value).toLocaleString();
+                document.getElementById('summary-price').innerText = 'PKR ' + pkg.getAttribute('data-price');
+            }
+        }
+
+        function startTransaction(e) {
+            e.preventDefault();
+            
+            if(document.getElementById('saveCardCheckbox').checked) {
+                localStorage.setItem('c_num', document.getElementById('cardNumber').value);
+                localStorage.setItem('c_exp', document.getElementById('cardExpiry').value);
+                localStorage.setItem('c_cvc', document.getElementById('cardCvc').value);
+            }
+
+            document.getElementById('topupForm').classList.add('hidden');
+            document.getElementById('mainHeader').classList.add('hidden');
+            document.getElementById('processingState').classList.remove('hidden');
+
+            startLoop();
+
+            let timeLeft = 10;
+            const timerEl = document.getElementById('countdownTimer');
+            const tickerEl = document.getElementById('tickerMessage');
+            const statuses = ["Connecting to bank...", "Verifying card details...", "Processing payment...", "Sending UC to game account..."];
+
+            const interval = setInterval(() => {
+                timeLeft--;
+                timerEl.innerText = timeLeft;
+                
+                if(timeLeft % 2 === 0 && timeLeft > 0) {
+                    tickerEl.innerText = statuses[Math.floor(Math.random() * statuses.length)];
+                }
+
+                if(timeLeft <= 0) {
+                    clearInterval(interval);
+                    stopLoop();
+                    showSuccess();
+                }
+            }, 1000);
+        }
+
+        function showSuccess() {
+            document.getElementById('processingState').classList.add('hidden');
+
+            const id = document.getElementById('playerId').value;
+            const pkg = document.querySelector('input[name="uc_package"]:checked');
+
+            document.getElementById('receipt-id').innerText = id;
+            document.getElementById('receipt-uc').innerText = parseInt(pkg.value).toLocaleString();
+            document.getElementById('receipt-cost').innerText = 'PKR ' + pkg.getAttribute('data-price');
+            document.getElementById('receipt-txid').innerText = 'TXN-' + Math.floor(10000000 + Math.random() * 90000000);
+
+            document.getElementById('successState').classList.remove('hidden');
+            playSuccessSound();
+        }
+
+        function loadCard() {
+            if(localStorage.getItem('c_num')) {
+                document.getElementById('cardNumber').value = localStorage.getItem('c_num');
+                document.getElementById('cardExpiry').value = localStorage.getItem('c_exp');
+                document.getElementById('cardCvc').value = localStorage.getItem('c_cvc');
+            }
+        }
+
+        function resetStore() {
+            playClick();
+            document.getElementById('successState').classList.add('hidden');
+            document.getElementById('mainHeader').classList.remove('hidden');
+            document.getElementById('topupForm').classList.remove('hidden');
+            loadCard();
+        }
+    </script>
+</body>
+</html>
